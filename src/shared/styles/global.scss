@@ -1,0 +1,59 @@
+@use './tokens' as tokens;
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: tokens.$font-body;
+  background-color: tokens.$color-bg;
+  color: tokens.$color-text;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: tokens.$font-body;
+  color: tokens.$color-text;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 122, 47, 0.22) 0, transparent 35%),
+    radial-gradient(circle at 85% 5%, rgba(77, 122, 188, 0.14) 0, transparent 40%),
+    tokens.$color-bg;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: tokens.$font-display;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}

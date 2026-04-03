@@ -1,0 +1,73 @@
+@use '../../../shared/styles/tokens' as tokens;
+
+.terms-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 7, 12, 0.7);
+  backdrop-filter: blur(4px);
+  padding: 1rem;
+
+  &__dialog {
+    width: min(720px, 100%);
+    max-height: min(86vh, 760px);
+    overflow-y: auto;
+    border-radius: tokens.$radius-lg;
+    border: 1px solid color-mix(in srgb, tokens.$color-line 82%, transparent 18%);
+    background:
+      radial-gradient(circle at 18% 6%, rgba(255, 122, 47, 0.12), transparent 34%),
+      rgba(10, 16, 25, 0.96);
+    box-shadow: tokens.$shadow-soft;
+    padding: 1.2rem;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__header h2 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+  }
+
+  &__meta {
+    margin: 0;
+    color: tokens.$color-muted;
+    font-size: 0.85rem;
+  }
+
+  &__content {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  &__section {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  &__section h3 {
+    font-size: 1.05rem;
+    color: tokens.$color-accent-deep;
+  }
+
+  &__section p {
+    color: tokens.$color-muted;
+  }
+
+  &__close {
+    border: 1px solid color-mix(in srgb, tokens.$color-line 72%, transparent 28%);
+    border-radius: 999px;
+    padding: 0.45rem 0.8rem;
+    background: transparent;
+    color: tokens.$color-text;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+}

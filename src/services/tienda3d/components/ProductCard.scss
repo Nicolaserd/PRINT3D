@@ -1,0 +1,67 @@
+@use '../../../shared/styles/tokens' as tokens;
+
+.product-card {
+  background-color: tokens.$color-surface;
+  border: 1px solid color-mix(in srgb, tokens.$color-line 70%, transparent 30%);
+  border-radius: tokens.$radius-md;
+  overflow: clip;
+  box-shadow: tokens.$shadow-soft;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 42px rgba(2, 6, 12, 0.52);
+  }
+
+  &__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0f1726;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &:hover &__media img {
+    transform: scale(1.04);
+  }
+
+  &__body {
+    padding: 1rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  &__category {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    color: tokens.$color-muted;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-family: tokens.$font-display;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: tokens.$color-muted;
+    font-size: 0.88rem;
+
+    strong {
+      color: tokens.$color-text;
+      font-size: 1.05rem;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+@use '../../../shared/styles/tokens' as tokens;
+@use '../../../shared/styles/mixins' as mixins;
+
+.cart-item-card {
+  display: grid;
+  gap: 1rem;
+  padding: 0.9rem;
+  border: 1px solid color-mix(in srgb, tokens.$color-line 80%, transparent 20%);
+  border-radius: tokens.$radius-lg;
+  background:
+    radial-gradient(circle at 12% 4%, rgba(255, 122, 47, 0.1), transparent 34%),
+    color-mix(in srgb, tokens.$color-surface 86%, #05080d 14%);
+
+  @include mixins.respond-up(md) {
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  &__media {
+    border-radius: tokens.$radius-md;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background:
+      radial-gradient(circle at 35% 8%, rgba(255, 122, 47, 0.45), transparent 44%),
+      linear-gradient(135deg, #111a2a, #090d15);
+  }
+
+  &__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: luminosity;
+    opacity: 0.84;
+  }
+
+  &__content {
+    display: grid;
+    gap: 0.48rem;
+  }
+
+  &__category {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: tokens.$color-accent;
+  }
+
+  &__title {
+    font-size: clamp(1.15rem, 2.3vw, 1.35rem);
+  }
+
+  &__description {
+    color: tokens.$color-muted;
+    font-size: 0.94rem;
+  }
+
+  &__price {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__stock {
+    margin: 0;
+    color: tokens.$color-muted;
+    font-size: 0.82rem;
+  }
+
+  &__controls {
+    display: grid;
+    gap: 0.55rem;
+    justify-items: start;
+  }
+
+  &__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem;
+    border-radius: 999px;
+    background: rgba(8, 13, 22, 0.68);
+    border: 1px solid color-mix(in srgb, tokens.$color-line 74%, transparent 26%);
+  }
+
+  &__qty button {
+    width: 1.85rem;
+    height: 1.85rem;
+    border: 0;
+    border-radius: 999px;
+    color: tokens.$color-text;
+    background: rgba(19, 27, 41, 0.9);
+    cursor: pointer;
+  }
+
+  &__qty button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__qty span {
+    min-width: 2ch;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  &__remove {
+    border: 1px solid color-mix(in srgb, tokens.$color-line 74%, transparent 26%);
+    border-radius: 999px;
+    background: transparent;
+    color: tokens.$color-muted;
+    padding: 0.42rem 0.88rem;
+    font-size: 0.82rem;
+  }
+}

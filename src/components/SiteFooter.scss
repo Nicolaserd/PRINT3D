@@ -1,0 +1,24 @@
+@use '../shared/styles/mixins' as mixins;
+@use '../shared/styles/tokens' as tokens;
+
+.site-footer {
+  border-top: 1px solid tokens.$color-line;
+  padding-block: 2rem;
+  background-color: color-mix(in srgb, tokens.$color-bg 90%, #121a29 10%);
+
+  &__inner {
+    @include mixins.container;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  &__brand {
+    font-family: tokens.$font-display;
+    font-size: 1.08rem;
+  }
+
+  &__copy {
+    color: tokens.$color-muted;
+    font-size: 0.92rem;
+  }
+}

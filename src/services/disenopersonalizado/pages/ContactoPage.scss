@@ -1,0 +1,12 @@
+@use '../../../shared/styles/mixins' as mixins;
+
+.contacto-page {
+  @include mixins.section-space;
+
+  &__inner {
+    @include mixins.container;
+    display: grid;
+    gap: 1.3rem;
+    width: min(860px, 92%);
+  }
+}

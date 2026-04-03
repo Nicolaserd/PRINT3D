@@ -1,0 +1,54 @@
+@use '../../../shared/styles/mixins' as mixins;
+@use '../../../shared/styles/tokens' as tokens;
+
+.carrito-page {
+  @include mixins.section-space;
+
+  &__inner {
+    @include mixins.container;
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  &__content {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+
+    @include mixins.respond-up(lg) {
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  &__empty {
+    border-radius: tokens.$radius-lg;
+    border: 1px solid color-mix(in srgb, tokens.$color-line 74%, transparent 26%);
+    background: rgba(8, 13, 20, 0.7);
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  &__empty h3 {
+    font-size: clamp(1.2rem, 3vw, 1.45rem);
+  }
+
+  &__empty p {
+    color: tokens.$color-muted;
+  }
+
+  &__empty a {
+    justify-self: start;
+    border-radius: 999px;
+    padding: 0.58rem 1rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #121212;
+    background: linear-gradient(135deg, tokens.$color-accent, #ff9f5e);
+  }
+}

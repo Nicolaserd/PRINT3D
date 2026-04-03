@@ -1,0 +1,26 @@
+@use './tokens' as tokens;
+
+@mixin container {
+  width: min(tokens.$content-max, 92%);
+  margin-inline: auto;
+}
+
+@mixin section-space {
+  padding-block: clamp(3.2rem, 7vw, 6rem);
+}
+
+@mixin respond-up($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: tokens.$breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: tokens.$breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: tokens.$breakpoint-lg) {
+      @content;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@use '../../../shared/styles/tokens' as tokens;
+
+.design-filters {
+  display: grid;
+  gap: 1rem;
+
+  &__search {
+    display: grid;
+    gap: 0.5rem;
+    color: tokens.$color-muted;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  &__search input {
+    border: 1px solid color-mix(in srgb, tokens.$color-line 80%, transparent 20%);
+    border-radius: tokens.$radius-md;
+    background: rgba(8, 12, 20, 0.72);
+    padding: 0.78rem 0.9rem;
+    color: tokens.$color-text;
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  &__search input:focus {
+    border-color: color-mix(in srgb, tokens.$color-accent 72%, #ffffff 28%);
+    box-shadow: 0 0 0 2px rgba(255, 122, 47, 0.15);
+  }
+
+  &__chips {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  &__chip {
+    border: 1px solid color-mix(in srgb, tokens.$color-line 78%, transparent 22%);
+    border-radius: 999px;
+    padding: 0.42rem 0.86rem;
+    background: rgba(10, 15, 23, 0.38);
+    color: tokens.$color-muted;
+    font-size: 0.81rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  &__chip:hover {
+    color: tokens.$color-text;
+  }
+
+  &__chip--active {
+    color: #121212;
+    border-color: transparent;
+    background: linear-gradient(135deg, tokens.$color-accent, #ff9f5e);
+  }
+}

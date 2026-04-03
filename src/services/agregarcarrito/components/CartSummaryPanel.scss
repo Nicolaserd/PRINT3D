@@ -1,0 +1,55 @@
+@use '../../../shared/styles/tokens' as tokens;
+
+.cart-summary-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: tokens.$radius-lg;
+  border: 1px solid color-mix(in srgb, tokens.$color-line 82%, transparent 18%);
+  background:
+    radial-gradient(circle at 15% 6%, rgba(255, 122, 47, 0.12), transparent 30%),
+    rgba(9, 14, 22, 0.72);
+  align-content: start;
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  &__line {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: tokens.$color-muted;
+    font-size: 0.95rem;
+  }
+
+  &__line strong {
+    color: tokens.$color-text;
+  }
+
+  &__actions {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  &__primary,
+  &__ghost {
+    text-align: center;
+    border-radius: 999px;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.87rem;
+    font-weight: 600;
+  }
+
+  &__primary {
+    background: linear-gradient(135deg, tokens.$color-accent, #ffa663);
+    color: #121212;
+  }
+
+  &__ghost {
+    border: 1px solid color-mix(in srgb, tokens.$color-line 74%, transparent 26%);
+    color: tokens.$color-muted;
+    background: transparent;
+  }
+}

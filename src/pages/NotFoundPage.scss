@@ -1,0 +1,39 @@
+@use '../shared/styles/mixins' as mixins;
+@use '../shared/styles/tokens' as tokens;
+
+.not-found {
+  @include mixins.section-space;
+
+  &__inner {
+    @include mixins.container;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  &__code {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: tokens.$color-muted;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+
+  p {
+    color: tokens.$color-muted;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.65rem 1.2rem;
+    background-color: tokens.$color-accent;
+    color: #111827;
+    border: 1px solid color-mix(in srgb, tokens.$color-accent 72%, white 28%);
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,51 @@
+@use '../../../shared/styles/mixins' as mixins;
+@use '../../../shared/styles/tokens' as tokens;
+
+.final-cta {
+  @include mixins.section-space;
+
+  &__inner {
+    @include mixins.container;
+    padding: clamp(1.8rem, 5vw, 3.2rem);
+    border-radius: tokens.$radius-lg;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(255, 122, 47, 0.22) 0%, transparent 44%),
+      linear-gradient(135deg, #131c2b 0%, #0e1522 52%, #0b111c 100%);
+    border: 1px solid color-mix(in srgb, tokens.$color-line 76%, transparent 24%);
+    color: tokens.$color-text;
+    display: grid;
+    gap: 0.95rem;
+    box-shadow: 0 20px 46px rgba(2, 7, 14, 0.52);
+  }
+
+  &__eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    color: tokens.$color-accent-deep;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 4.3vw, 3rem);
+  }
+
+  p {
+    max-width: 60ch;
+    color: tokens.$color-muted;
+  }
+
+  a {
+    margin-top: 0.2rem;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.25rem;
+    border-radius: 999px;
+    background-color: tokens.$color-accent;
+    color: #111827;
+    border: 1px solid color-mix(in srgb, tokens.$color-accent 72%, white 28%);
+    font-weight: 600;
+  }
+}
